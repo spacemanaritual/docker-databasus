@@ -1,0 +1,13 @@
+services:
+
+  databasus:
+    image: databasus/databasus:latest
+    restart: unless-stopped
+    container_name: databasus
+    volumes:
+      - ${DOCKER_DATA-./data}/databasus/data:/databasus-data
+
+networks:
+  default:
+    name: proxy
+    external: true
